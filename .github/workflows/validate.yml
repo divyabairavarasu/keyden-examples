@@ -6,7 +6,8 @@ on:
   pull_request:
 
 jobs:
-  node-examples:
+  # Framework examples: no keyden npm dep, just use it as a CLI
+  framework-examples:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -15,7 +16,6 @@ jobs:
           - express-dotenv-migration
           - nextjs-app-router
           - vite-react
-          - sdk-usage
           - github-actions-ci
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +46,31 @@ jobs:
           done
           find app components -name "*.js" -o -name "*.jsx" 2>/dev/null | while read f; do
             node --check "$f" 2>/dev/null || true
+          done
+
+  # SDK example: requires keyden as a node module — install once published to npm
+  sdk-example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verify .env.example has no real secrets
+        working-directory: sdk-usage
+        run: |
+          if grep -qE '(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,})' .env.example 2>/dev/null; then
+            echo "ERROR: .env.example contains what looks like a real secret"
+            exit 1
+          fi
+
+      - name: Check scripts parse without errors
+        working-directory: sdk-usage
+        run: |
+          for f in scripts/*.js; do
+            node --check "$f" || exit 1
           done
 
   python-example:

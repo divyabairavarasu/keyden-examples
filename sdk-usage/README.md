@@ -1,7 +1,7 @@
 # Keyden SDK Usage
 
 > **App type:** Node.js SDK · **Difficulty:** ★★  
-> **See also:** [express-dotenv-migration](../express-dotenv-migration) · [github-actions-ci](../github-actions-ci) · [keyden SDK docs](https://github.com/divyabairavarasu/keyden#quick-start)
+> **See also:** [express-dotenv-migration](../express-dotenv-migration) · [github-actions-ci](../github-actions-ci)
 
 Programmatic vault access using the keyden Node.js SDK. Shows how `open()` once caches the derived key so subsequent `get()` calls skip the expensive scrypt step.
 

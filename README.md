@@ -1,6 +1,6 @@
 # Keyden Examples
 
-Runnable sample projects for [keyden](https://github.com/divyabairavarasu/keyden) — an encrypted vault that replaces `.env` files.
+Runnable sample projects for **keyden** — an encrypted vault that replaces `.env` files.
 
 > **New to keyden?** Start with [express-dotenv-migration](./express-dotenv-migration) — the core pattern in under 5 minutes.
 
@@ -42,11 +42,10 @@ keyden run <start-cmd>    # run app with secrets injected
 
 No real secret values appear anywhere in this repo. All `.env.example` files contain placeholders like `sk-replace-me`. Each example's `.gitignore` blocks `.env`, `.env.local`, and `*.enc` from being committed.
 
-## Cross-references
+## More info
 
-- [keyden — main repo](https://github.com/divyabairavarasu/keyden)
-- [ADOPTION_GUIDE.md](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md) — per-framework migration playbook (these examples are its runnable companion)
-- [Issues / discussions](https://github.com/divyabairavarasu/keyden/issues) — file in the main repo
+- Install keyden: [npmjs.com/package/keyden](https://www.npmjs.com/package/keyden)
+- Questions / issues: open a ticket via the keyden support channel
 
 ## Contributing
 

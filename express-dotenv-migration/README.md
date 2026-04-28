@@ -1,7 +1,7 @@
 # Express + Keyden: Before/After Migration
 
 > **App type:** Pure Node.js (Type 1) · **Difficulty:** ★  
-> **See also:** [nextjs-app-router](../nextjs-app-router) · [sdk-usage](../sdk-usage) · [ADOPTION_GUIDE.md — Type 1](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#type-1--pure-nodejs-express-fastify-scripts)
+> **See also:** [nextjs-app-router](../nextjs-app-router) · [sdk-usage](../sdk-usage)
 
 A minimal Express API demonstrating the simplest keyden migration path. No framework gotchas — just swap `dotenv` for `keyden run`.
 
@@ -76,10 +76,10 @@ rm .env.backup               # confident — delete now
 ## Gotchas
 
 **`dotenv` with `override: true`**  
-If your app calls `dotenv.config({ override: true })`, dotenv will overwrite keyden's injected values. Change it to `dotenv.config()` (no option) or remove the call. See [ADOPTION_GUIDE Gap 1](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#gap-1--framework-native-env-loaders-read-from-disk-not-procesenv).
+If your app calls `dotenv.config({ override: true })`, dotenv will overwrite keyden's injected values. Change it to `dotenv.config()` (no option) or remove the call.
 
 **`.env` still on disk**  
-If `.env` exists when you run `keyden run`, Next.js/Vite may read it and mask the vault values. Delete or rename `.env` after importing to avoid ambiguity. See [ADOPTION_GUIDE Gap 5](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#gap-5--env-file-still-on-disk-confuses-the-picture-during-gradual-migration).
+If `.env` exists when you run `keyden run`, Next.js/Vite may read it and mask the vault values. Delete or rename `.env` after importing to avoid ambiguity.
 
 ## Next steps
 

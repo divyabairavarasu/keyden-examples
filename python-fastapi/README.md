@@ -1,7 +1,7 @@
 # Python FastAPI + Keyden
 
 > **App type:** Python (Type 5) · **Difficulty:** ★  
-> **See also:** [express-dotenv-migration](../express-dotenv-migration) · [ADOPTION_GUIDE.md — Type 5](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#type-5--python-django-flask-fastapi)
+> **See also:** [express-dotenv-migration](../express-dotenv-migration)
 
 A minimal FastAPI app proving that `keyden run` works across languages. No Python SDK or code changes required — keyden injects env vars before the process starts, and Python reads them with `os.environ` as usual.
 
@@ -72,7 +72,7 @@ curl http://localhost:8000/health
 ## Gotchas
 
 **`python-dotenv` with `override=True`**  
-If your app calls `load_dotenv(override=True)`, it overwrites keyden's injected values. Change to `load_dotenv()` (no argument) or remove the call. See [ADOPTION_GUIDE Type 5](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#type-5--python-django-flask-fastapi).
+If your app calls `load_dotenv(override=True)`, it overwrites keyden's injected values. Change to `load_dotenv()` (no argument) or remove the call entirely.
 
 **No Python SDK**  
 Keyden v0.1.0 has no Python SDK. For programmatic vault access from Python, use `keyden run` to inject vars, or shell out to `keyden get --quiet KEY_NAME`. The `os.environ` pattern shown here covers the vast majority of use cases.

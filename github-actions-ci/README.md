@@ -1,7 +1,7 @@
 # GitHub Actions CI + Keyden
 
 > **App type:** CI/CD · **Difficulty:** ★★  
-> **See also:** [express-dotenv-migration](../express-dotenv-migration) · [nextjs-app-router](../nextjs-app-router) · [ADOPTION_GUIDE.md — Type 6](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#type-6--serverless--deployed-vercel-netlify-lambda-flyio)
+> **See also:** [express-dotenv-migration](../express-dotenv-migration) · [nextjs-app-router](../nextjs-app-router)
 
 Run tests in GitHub Actions with secrets injected from a keyden vault stored as a repository secret.
 
@@ -72,13 +72,13 @@ For vault password rotation (`keyden rotate`), update **both** `KEYDEN_PASSWORD`
 ## Gotchas
 
 **Build-time vars in CI**  
-If you're running `npm run build` in CI (Next.js, Vite), `KEYDEN_PASSWORD` must be available to the build step too. Add the same `env: KEYDEN_PASSWORD: ${{ secrets.KEYDEN_PASSWORD }}` block to your build step and use `keyden run npm run build`. See [ADOPTION_GUIDE Gap 4](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#gap-4--build-time-vars-need-keyden-present-at-build-not-just-runtime).
+If you're running `npm run build` in CI (Next.js, Vite), `KEYDEN_PASSWORD` must be available to the build step too. Add the same `env: KEYDEN_PASSWORD: ${{ secrets.KEYDEN_PASSWORD }}` block to your build step and use `keyden run npm run build`. See [nextjs-app-router](../nextjs-app-router) and [vite-react](../vite-react) for the build-time trap details.
 
-**The workflow file does not run for the keyden repo**  
-`.github/workflows/` under `examples/` is not a valid workflow location for this repo. This is intentional — it keeps the example self-contained without interfering with keyden's own CI.
+**The workflow file does not auto-run in this repo**  
+`.github/workflows/` nested inside an example subdirectory is not picked up by GitHub Actions — only the root `.github/workflows/` runs. This is intentional so the template stays inert here. Copy it to your project's root.
 
 **Production environments**  
-Do not use keyden in production deployments. Use the platform's native secret management (Vercel dashboard, AWS SSM, etc.). Keyden's scope is local dev and CI. See [ADOPTION_GUIDE Type 6](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#type-6--serverless--deployed-vercel-netlify-lambda-flyio).
+Do not use keyden in production deployments. Use the platform's native secret management (Vercel dashboard, AWS SSM, etc.). Keyden's scope is local dev and CI.
 
 ## Next steps
 

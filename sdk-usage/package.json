@@ -8,6 +8,6 @@
     "rotate-verify": "node scripts/rotate-and-verify.js"
   },
   "dependencies": {
-    "keyden": "^0.1.0"
+    "keyden": "github:divyabairavarasu/keyden"
   }
 }

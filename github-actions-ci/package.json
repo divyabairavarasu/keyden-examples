@@ -5,8 +5,5 @@
   "description": "GitHub Actions CI with keyden using KEYDEN_PASSWORD repository secret",
   "scripts": {
     "test": "node tests/api.test.js"
-  },
-  "dependencies": {
-    "keyden": "^0.1.0"
   }
 }

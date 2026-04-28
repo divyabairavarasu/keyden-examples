@@ -1,7 +1,7 @@
 # Vite + React + Keyden
 
 > **App type:** Vite (Type 2) · **Difficulty:** ★★★  
-> **See also:** [express-dotenv-migration](../express-dotenv-migration) · [nextjs-app-router](../nextjs-app-router) · [ADOPTION_GUIDE.md — Type 2](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#type-2--vite-apps-react-vue-svelte)
+> **See also:** [express-dotenv-migration](../express-dotenv-migration) · [nextjs-app-router](../nextjs-app-router)
 
 A Vite + React app demonstrating the most common keyden footgun: `loadEnv` in `vite.config.js` silently overwriting keyden's injected secrets when `.env` is deleted.
 
@@ -37,7 +37,7 @@ process.env.API_KEY = env.API_KEY || process.env.API_KEY;  // keeps vault value
 | Browser (client) | `VITE_APP_TITLE` | `import.meta.env.VITE_APP_TITLE` |
 | Server / vite.config | `API_KEY` | `process.env.API_KEY` |
 
-If your vault has `VITE_API_KEY` but your server reads `API_KEY`, the value will be undefined — no error, just silence. See [ADOPTION_GUIDE Gap 2](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#gap-2--variable-name-mismatch-between-env-and-app-code).
+If your vault has `VITE_API_KEY` but your server reads `API_KEY`, the value will be undefined — no error, just silence. Make sure vault key names match exactly what your code reads.
 
 ## Prerequisites
 
@@ -88,13 +88,13 @@ keyden run npm run dev
 ## Gotchas
 
 **Build-time baking**  
-`VITE_*` vars are compiled into the browser bundle at `npm run build`. Run `keyden run npm run build` so vault values are baked in. See [ADOPTION_GUIDE Gap 4](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#gap-4--build-time-vars-need-keyden-present-at-build-not-just-runtime).
+`VITE_*` vars are compiled into the browser bundle at `npm run build`. Run `keyden run npm run build` so vault values are baked in.
 
 **keyden advisory message**  
 `keyden run` detects `vite.config.js` and prints an advisory. This is expected — it's reminding you about the `loadEnv` footgun documented here.
 
 **Multiple `.env` files**  
-Vite loads `.env`, `.env.local`, `.env.development`, etc. Keyden `import` handles one file at a time. Import each one separately, or consolidate first. See [ADOPTION_GUIDE Gap 3](https://github.com/divyabairavarasu/keyden/blob/main/ADOPTION_GUIDE.md#gap-3--multiple-env-files-per-environment).
+Vite loads `.env`, `.env.local`, `.env.development`, etc. Keyden `import` handles one file at a time. Import each one separately, or consolidate first.
 
 ## Next steps
 
