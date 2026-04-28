@@ -1,0 +1,13 @@
+{
+  "name": "keyden-express-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API showing before/after keyden migration from dotenv",
+  "scripts": {
+    "start": "node src/server.js",
+    "start:keyden": "keyden run npm start"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

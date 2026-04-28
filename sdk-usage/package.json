@@ -1,0 +1,13 @@
+{
+  "name": "keyden-sdk-usage-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Programmatic keyden SDK: open() once, many get() calls, session caching",
+  "scripts": {
+    "backup": "node scripts/backup.js",
+    "rotate-verify": "node scripts/rotate-and-verify.js"
+  },
+  "dependencies": {
+    "keyden": "^0.1.0"
+  }
+}

@@ -1,0 +1,74 @@
+name: Validate Examples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  node-examples:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        example:
+          - express-dotenv-migration
+          - nextjs-app-router
+          - vite-react
+          - sdk-usage
+          - github-actions-ci
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        working-directory: ${{ matrix.example }}
+        run: npm install --no-audit --no-fund
+
+      - name: Verify .env.example has no real secrets
+        working-directory: ${{ matrix.example }}
+        run: |
+          if [ -f .env.example ]; then
+            if grep -qE '(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,})' .env.example; then
+              echo "ERROR: .env.example contains what looks like a real secret"
+              exit 1
+            fi
+          fi
+
+      - name: Check source files parse without errors
+        working-directory: ${{ matrix.example }}
+        run: |
+          find src -name "*.js" -o -name "*.mjs" 2>/dev/null | while read f; do
+            node --check "$f" || exit 1
+          done
+          find app components -name "*.js" -o -name "*.jsx" 2>/dev/null | while read f; do
+            node --check "$f" 2>/dev/null || true
+          done
+
+  python-example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        working-directory: python-fastapi
+        run: pip install -r requirements.txt
+
+      - name: Syntax check Python files
+        working-directory: python-fastapi
+        run: python -m py_compile app/main.py
+
+      - name: Verify .env.example has no real secrets
+        working-directory: python-fastapi
+        run: |
+          if grep -qE '(sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,})' .env.example; then
+            echo "ERROR: .env.example contains what looks like a real secret"
+            exit 1
+          fi

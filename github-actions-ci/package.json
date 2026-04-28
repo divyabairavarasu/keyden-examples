@@ -1,0 +1,12 @@
+{
+  "name": "keyden-github-actions-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "GitHub Actions CI with keyden using KEYDEN_PASSWORD repository secret",
+  "scripts": {
+    "test": "node tests/api.test.js"
+  },
+  "dependencies": {
+    "keyden": "^0.1.0"
+  }
+}

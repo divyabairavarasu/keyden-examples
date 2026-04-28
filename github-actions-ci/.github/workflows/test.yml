@@ -1,0 +1,40 @@
+# Illustrative workflow — this file is under examples/github-actions-ci/.github/workflows/
+# and does NOT run automatically for the keyden repo itself (GitHub only picks up
+# .github/workflows/ at the repository root). Copy it to your project's root .github/workflows/.
+
+name: Test with Keyden
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - run: npm ci
+
+      - name: Install keyden
+        run: npm install -g keyden
+
+      - name: Restore vault from secret
+        # KEYDEN_VAULT_B64 is the base64-encoded contents of ~/.keyden/vault.enc
+        # See README.md for how to generate this value.
+        run: |
+          mkdir -p ~/.keyden
+          echo "${{ secrets.KEYDEN_VAULT_B64 }}" | base64 -d > ~/.keyden/vault.enc
+          chmod 600 ~/.keyden/vault.enc
+
+      - name: Run tests
+        env:
+          KEYDEN_PASSWORD: ${{ secrets.KEYDEN_PASSWORD }}
+        run: keyden run npm test

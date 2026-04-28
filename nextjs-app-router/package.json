@@ -1,0 +1,19 @@
+{
+  "name": "keyden-nextjs-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Next.js 14 App Router showing keyden integration with NEXT_PUBLIC_* vars",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "dev:keyden": "keyden run npm run dev",
+    "build:keyden": "keyden run npm run build",
+    "start:keyden": "keyden run npm start"
+  },
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0"
+  }
+}
