@@ -96,6 +96,78 @@ keyden run npm run dev
 **Multiple `.env` files**  
 Vite loads `.env`, `.env.local`, `.env.development`, etc. Keyden `import` handles one file at a time. Import each one separately, or consolidate first.
 
+---
+
+## Vite + Vercel Serverless Functions
+
+If your project uses Vercel serverless functions (an `api/` directory), you need `vercel dev` instead of `npm run dev`:
+
+```bash
+# Pure Vite (no API routes)
+keyden run npm run dev
+
+# Vite + Vercel serverless functions
+keyden run vercel dev
+```
+
+**Why?** `npm run dev` only starts Vite (frontend). API routes in `api/` require `vercel dev` to run.
+
+### vercel.json rewrite trap
+
+SPA fallback rewrites in `vercel.json` can break Vite's dev server:
+
+```json
+// ❌ BREAKS dev mode — catches Vite's JS files
+{
+  "rewrites": [
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}
+```
+
+This rule redirects `/src/main.jsx` and `/@vite/client` to `index.html`, causing a blank page.
+
+**Fix:** Remove rewrites for development, or exclude Vite paths:
+
+```json
+// ✅ Option 1: No rewrites (Vite handles SPA routing in dev)
+{
+  "framework": "vite",
+  "devCommand": "vite --port $PORT"
+}
+
+// ✅ Option 2: Exclude Vite paths from rewrite
+{
+  "rewrites": [
+    { "source": "/((?!api/|src/|@vite/|node_modules/).*)", "destination": "/index.html" }
+  ]
+}
+```
+
+Vercel automatically adds SPA fallback for Vite projects in production builds, so you typically don't need the rewrite rule at all.
+
+### Serverless function example
+
+For API routes that need secrets:
+
+```js
+// api/hello.js
+export default function handler(req, res) {
+  // keyden run injects secrets into process.env before Vercel starts
+  const apiKey = process.env.API_KEY;
+  
+  if (!apiKey) {
+    return res.status(500).json({ error: 'Missing API key' });
+  }
+  
+  res.json({ status: 'ok' });
+}
+```
+
+No SDK import needed — `keyden run` handles injection.
+
+---
+
 ## Next steps
 
 - CI setup → [github-actions-ci](../github-actions-ci)
