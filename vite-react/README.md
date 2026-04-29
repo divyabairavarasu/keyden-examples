@@ -146,9 +146,11 @@ This rule redirects `/src/main.jsx` and `/@vite/client` to `index.html`, causing
 
 Vercel automatically adds SPA fallback for Vite projects in production builds, so you typically don't need the rewrite rule at all.
 
-### Serverless function example
+### Serverless function patterns
 
-For API routes that need secrets:
+There are two approaches for API routes that need secrets:
+
+#### Option A: Pure `keyden run` (no code changes)
 
 ```js
 // api/hello.js
@@ -164,7 +166,46 @@ export default function handler(req, res) {
 }
 ```
 
-No SDK import needed — `keyden run` handles injection.
+**Requires:** Always run with `keyden run vercel dev`
+
+#### Option B: SDK fallback (recommended for flexibility)
+
+```js
+// api/identify.js
+import keyden from 'keyden';
+
+export default async function handler(req, res) {
+  // 1. First check process.env (works with keyden run OR production env vars)
+  let apiKey = process.env.API_KEY;
+  
+  // 2. Fall back to SDK (works with plain vercel dev + KEYDEN_PASSWORD)
+  if (!apiKey) {
+    try {
+      apiKey = await keyden.get('API_KEY');
+    } catch {
+      return res.status(500).json({ error: 'Server misconfigured — missing API key' });
+    }
+  }
+  
+  res.json({ status: 'ok', keySource: process.env.API_KEY ? 'env' : 'vault' });
+}
+```
+
+**Why this pattern?**
+
+| Scenario | process.env | SDK fallback | Result |
+|----------|-------------|--------------|--------|
+| `keyden run vercel dev` | ✓ has value | not called | Works |
+| `vercel dev` + `KEYDEN_PASSWORD` in .env | empty | ✓ reads vault | Works |
+| Production (Vercel env vars) | ✓ has value | not called | Works |
+
+This hybrid approach lets you run `vercel dev` directly (without `keyden run`) as long as `KEYDEN_PASSWORD` is set, while still working with `keyden run` and production deployments.
+
+**Don't forget:** Add `keyden` as a dependency:
+
+```bash
+npm install keyden
+```
 
 ---
 
